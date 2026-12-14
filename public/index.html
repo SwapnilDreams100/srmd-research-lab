@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Research Lab · Session 3</title>
+<meta name="description" content="SRMD USA AI Training · Session 3 · Research, Content & Presentations. Three hands-on labs: build a Deep Research prompt, get a Deep Research skill for Claude, and build a learning page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2620;--ink2:#4f483d;--ink3:#7c7262;--paper:#fdfaf4;--paper2:#f8f2e8;--paper3:#f0e7d8;--card:#fffdf8;--border:#e3d9c8;
+--saffron:#b9571a;--saffron-dim:#fbeee3;--gold:#8a6800;--gold-dim:#f8f2d9;--maroon:#7a1c2e;--maroon-dim:#f8e9ed;--teal:#1a6458;--teal-dim:#e3f3ef;
+--mono:'DM Mono',ui-monospace,monospace;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;--ac:var(--saffron);--ac-dim:var(--saffron-dim)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--saffron)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+/* top nav */
+.nav{position:sticky;top:0;z-index:20;background:rgb(253 250 244/.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px;min-height:58px;overflow-x:auto}
+.brand{flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{font:600 21px var(--serif)}.brand span{font:500 11px var(--mono);letter-spacing:.12em;color:var(--ink3)}
+.nav a.lab{flex:none;text-decoration:none;display:grid;text-align:center;padding:6px 12px;border-radius:8px;color:var(--ink3);font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.nav a.lab small{font:500 11px var(--sans);letter-spacing:0;text-transform:none}
+.nav a.lab.on{background:var(--ac-dim);color:var(--ac)}
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:38px 20px 8px}
+.kick{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.hero h1{font:500 50px/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--ink2);max-width:66ch;font-size:16.5px}
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+.toc{position:sticky;top:90px;align-self:start;border-left:2px solid var(--border);padding:2px 0}
+.toc .tt{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding:0 0 8px 16px}
+.toc a{display:block;text-decoration:none;color:var(--ink2);font:600 13px var(--sans);padding:7px 12px 7px 16px;margin-left:-2px;border-left:2px solid transparent;border-radius:0 7px 7px 0}
+.toc a small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
+.toc a.on{color:var(--ac);background:var(--ac-dim);border-left-color:var(--ac)}
+.lab-page{display:none}.lab-page.on{display:block}
+.main{max-width:840px}
+.lab-head .tag{display:inline-flex;gap:10px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.lab-head h2{font:600 40px/1.1 var(--serif);margin:6px 0 8px}
+.lab-head p{margin:0 0 22px;color:var(--ink2);max-width:64ch}
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px rgb(42 38 32/.08);margin:0 0 18px;overflow:hidden}
+.card>h3{margin:0;font:600 19px var(--serif);color:#7a3712;background:var(--saffron-dim);padding:12px 18px;border-bottom:1px solid var(--border)}
+.card .body{padding:16px 18px}
+.step{position:relative;margin:0 0 22px;padding-left:46px}
+.step:before{content:"";position:absolute;left:15px;top:36px;bottom:-22px;width:2px;background:var(--border)}
+.step:last-of-type:before{display:none}
+.step .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:500 13px var(--mono)}
+.step .lbl{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.step h4{margin:2px 0 4px;font:600 26px/1.15 var(--serif)}
+.step .why{margin:0 0 12px;color:var(--ink2);font-size:15px}
+/* inputs */
+label.f{display:grid;gap:5px;margin:0 0 12px}
+label.f>span{font:600 13px var(--sans);color:var(--ink2)}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:15px;outline:0}
+textarea{min-height:70px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--card);border-radius:99px;padding:6px 13px;font:500 13.5px var(--sans);cursor:pointer;color:var(--ink2);min-height:34px}
+.chip:hover{border-color:var(--ac)}
+.chip.on{background:var(--ac-dim);border-color:var(--ac);color:var(--ac);font-weight:600}
+.chip.on:before{content:"✓ "}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;font:500 13.5px var(--sans);color:var(--ink2);min-height:36px;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ac);color:#fff}
+.add{display:flex;gap:6px;margin-top:8px}.add input{flex:1;padding:7px 10px;font-size:14px}
+.prow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 30px;gap:8px;align-items:center;margin-bottom:6px}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 30px}.prow input{grid-column:1/-1}}
+.prow input{padding:7px 10px;font-size:14px}
+.prow:not(.on) input{opacity:.45}
+.x{border:0;background:none;color:var(--ink3);cursor:pointer;width:30px;height:30px;border-radius:7px;font-size:17px}.x:hover{background:var(--paper2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:0 14px;min-height:38px;font:600 13.5px var(--sans);cursor:pointer;color:var(--ink);text-decoration:none}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ac{background:var(--ac);border-color:var(--ac);color:#fff}
+/* prompt block */
+.pb{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card);margin:14px 0 0}
+.pb header{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--paper2);border-bottom:1px solid var(--border)}
+.pb header .k{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-right:auto}
+.pb header .w{font:500 12px var(--mono);color:var(--ink3)}
+.pb pre{margin:0;padding:14px 16px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;max-height:420px;overflow:auto;background:var(--card)}
+.pb pre .h{color:var(--ac);font-weight:500}
+.msg{font:500 12.5px var(--mono);color:var(--teal);min-height:1.2em;margin-top:6px}
+/* how-to lists */
+.how{list-style:none;padding:0;margin:0;counter-reset:h;display:grid;gap:9px}
+.how li{counter-increment:h;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
+.how li:before{content:counter(h);width:24px;height:24px;border-radius:50%;background:var(--ac-dim);color:var(--ac);display:grid;place-items:center;font:500 12px var(--mono);margin-top:1px}
+.kb{font:500 12.5px var(--mono);background:var(--paper2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-bottom:12px}
+.tool{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer}
+.tool b{display:block;font:600 15px var(--sans)}.tool small{color:var(--ink3);font-size:12.5px}
+.tool.on{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}
+.note{border-left:3px solid var(--ac);background:var(--ac-dim);border-radius:0 10px 10px 0;padding:11px 14px;font-size:15px;margin:12px 0 0}
+.note.teal{border-color:var(--teal);background:var(--teal-dim)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:16px;margin-top:6px}
+.next .kick{color:var(--ink3)}
+.foot{border-top:1px solid var(--border);color:var(--ink3);font:500 12px var(--mono);letter-spacing:.06em;text-align:center;padding:20px}
+/* start page */
+.labs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.labs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink2);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.labs a:hover{border-color:var(--saffron)}
+.labs .tg{font:500 12px var(--mono);color:var(--c);letter-spacing:.1em;text-transform:uppercase}
+.labs b{display:block;color:var(--ink);font:600 20px var(--serif)}
+.pic{display:grid;grid-template-columns:repeat(5,auto);align-items:center;gap:10px;justify-content:start}
+@media(max-width:640px){.pic{grid-template-columns:1fr}}
+.pic .p{background:var(--paper2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.pic .p b{display:block;font:600 17px var(--serif)}
+.pic .op{font:500 20px var(--mono);color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="brand" href="#start"><b>The Research Lab</b><span>SESSION 3</span></a>
+  <a class="lab" href="#start">Start<small>setup</small></a>
+  <a class="lab" href="#lab1" style="--ac:#b9571a;--ac-dim:#fbeee3">Lab 1<small>deep research</small></a>
+  <a class="lab" href="#lab2" style="--ac:#7a1c2e;--ac-dim:#f8e9ed">Lab 2<small>research skill</small></a>
+  <a class="lab" href="#lab3" style="--ac:#1a6458;--ac-dim:#e3f3ef">Lab 3<small>learning page</small></a>
+</div></nav>
+
+<header class="hero">
+  <div class="kick">Research, Content &amp; Presentations · Session 3 of 5 · Participant lab</div>
+  <h1>The Research Lab</h1>
+  <p>Three hands-on labs. Each one ends with something you copy or download and use straight away. Our question all session: <b>which drone should we buy to film our festivals?</b></p>
+</header>
+
+<!-- ================= START ================= -->
+<section class="lab-page" id="start"><div class="wrap">
+  <aside class="toc"><div class="tt">On this tab</div><a href="#s-picture">Tonight in one picture</a><a href="#s-labs">Your 3 labs</a><a href="#s-setup">Set up in 4 steps</a></aside>
+  <div class="main">
+    <div class="lab-head"><span class="tag">Setup · 3 min</span><h2>Before we start</h2><p>The detective goes to the library. Tonight AI does the reading; you ask the right question and check the answer.</p></div>
+    <div class="card" id="s-picture"><h3>Tonight in one picture</h3><div class="body">
+      <div class="pic"><div class="p"><b>Ask well</b>a clear brief</div><span class="op">→</span><div class="p"><b>Deep Research</b>plans, reads, cites</div><span class="op">→</span><div class="p"><b>Use it</b>a skill, a page, a deck</div></div>
+    </div></div>
+    <div class="card" id="s-labs"><h3>Your 3 labs</h3><div class="body"><ul class="labs">
+      <li><a href="#lab1" style="--c:#b9571a"><span class="tg">Lab 1 · 15 min</span><span><b>Build a Deep Research prompt</b>Question, people, sources, output, rules. Then run it in free Gemini or ChatGPT.</span><span>→</span></a></li>
+      <li><a href="#lab2" style="--c:#7a1c2e"><span class="tg">Lab 2 · 10 min</span><span><b>Get the Deep Research skill</b>Multi-round research with personas, inside Claude. Works on free.</span><span>→</span></a></li>
+      <li><a href="#lab3" style="--c:#1a6458"><span class="tg">Lab 3 · 15 min</span><span><b>Build a learning page</b>Claude builds an interactive guide: diagram, 3D model, quiz, flashcards.</span><span>→</span></a></li>
+    </ul></div></div>
+    <div class="card" id="s-setup"><h3>Set up in 4 steps</h3><div class="body"><ol class="how">
+      <li><span>Sign in to <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> with any Google account. Free includes Deep Research, with daily limits.</span></li>
+      <li><span>Sign in to <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. A free account works for Labs 2 and 3.</span></li>
+      <li><span>In Claude: Settings › <span class="kb">Capabilities</span> › turn on <span class="kb">Code execution and file creation</span> (needed for the skill in Lab 2).</span></li>
+      <li><span>Put this page and your AI tab side by side, with Zoom visible.</span></li>
+    </ol></div></div>
+    <div class="next"><span class="kick">Ready</span><a class="btn ac" href="#lab1">Start Lab 1 →</a></div>
+  </div>
+</div></section>
+
+<!-- ================= LAB 1 ================= -->
+<section class="lab-page" id="lab1" style="--ac:#b9571a;--ac-dim:#fbeee3"><div class="wrap">
+  <aside class="toc"><div class="tt">Lab 1 · steps</div>
+    <a href="#l1-1">Step 1<small>The question</small></a><a href="#l1-2">Step 2<small>Who cares</small></a><a href="#l1-3">Step 3<small>Sources</small></a><a href="#l1-4">Step 4<small>Output</small></a><a href="#l1-5">Step 5<small>Ground rules</small></a><a href="#l1-6">Step 6<small>Run it</small></a></aside>
+  <div class="main">
+    <div class="lab-head"><span class="tag">Lab 01 · Deep Research · 15 min</span><h2>Build a Deep Research prompt</h2><p>Work down the page. Your prompt builds itself at the bottom, ready to copy into Gemini or ChatGPT.</p></div>
+
+    <div class="step" id="l1-1"><span class="n">1</span><div class="lbl">Step 1 · 2 min</div><h4>The question</h4><p class="why">Start from an example or write your own. Say what it's for and your limits.</p>
+      <div class="chips" id="ex" style="margin-bottom:12px"></div>
+      <label class="f"><span>Question</span><textarea data-bind="R.q"></textarea></label>
+      <div class="two"><label class="f"><span>Budget</span><input data-bind="R.budget"></label><label class="f"><span>Location</span><input data-bind="R.place"></label></div>
+      <div class="two"><label class="f"><span>Anything else</span><input data-bind="R.extra"></label><label class="f"><span>Who reads the report</span><input data-bind="R.aud"></label></div></div>
+
+    <div class="step" id="l1-2"><span class="n">2</span><div class="lbl">Step 2 · 3 min</div><h4>Who cares about this?</h4><p class="why">Each person asks different questions, so the research covers more ground. Turn people on or off and edit what they'd ask.</p>
+      <div data-rows="R.people"></div><div class="add"><input placeholder="Add a person, e.g. Neighbour" data-addin><button class="btn" data-add="R.people">Add</button></div></div>
+
+    <div class="step" id="l1-3"><span class="n">3</span><div class="lbl">Step 3 · 2 min</div><h4>Which sources?</h4><p class="why">Point it at what you trust and away from what you don't.</p>
+      <label class="f"><span>Prefer</span><div class="chips" data-chips="R.trust"></div></label>
+      <div class="add" style="margin:-4px 0 12px"><input placeholder="Add a source, e.g. faa.gov" data-addin><button class="btn" data-add="R.trust">Add</button></div>
+      <label class="f"><span>Avoid as main sources</span><div class="chips" data-chips="R.avoid"></div></label>
+      <label class="f"><span>How recent</span><div class="seg" data-seg="R.fresh"><button data-v="any">Any time</button><button data-v="2y">Last 2 years</button><button data-v="6m">Last 6 months</button></div></label></div>
+
+    <div class="step" id="l1-4"><span class="n">4</span><div class="lbl">Step 4 · 2 min</div><h4>What should the report look like?</h4><p class="why">Saying this up front makes reports easy to compare, even across tools.</p>
+      <label class="f"><span>Format</span><div class="seg" data-seg="R.fmt"><button data-v="compare">Compare &amp; pick</button><button data-v="brief">One-page brief</button><button data-v="guide">Learning guide</button><button data-v="pros">Pros &amp; cons</button></div></label>
+      <label class="f"><span>Sections, in order</span><div class="chips" data-chips="R.secs"></div></label>
+      <div class="add" style="margin:-4px 0 12px"><input placeholder="Add a section" data-addin><button class="btn" data-add="R.secs">Add</button></div>
+      <label class="f"><span>Length</span><div class="seg" data-seg="R.len"><button data-v="short">Short</button><button data-v="medium">Medium</button><button data-v="long">Detailed</button></div></label></div>
+
+    <div class="step" id="l1-5"><span class="n">5</span><div class="lbl">Step 5 · 1 min</div><h4>Ground rules</h4><p class="why">These make the report checkable. Keep them on.</p>
+      <div class="chips" data-chips="R.rules"></div></div>
+
+    <div class="step" id="l1-6"><span class="n">6</span><div class="lbl">Step 6 · 5 min</div><h4>Copy and run it</h4><p class="why">Pick a tool. Free Gemini and ChatGPT both include Deep Research.</p>
+      <div class="tools" data-tools></div>
+      <ol class="how" id="r-how"></ol>
+      <div class="pb"><header><span class="k">Copy &amp; paste into Deep Research</span><span class="w" data-wc="R"></span><button class="btn" data-copy="R">Copy prompt</button><button class="btn" data-dl="R">⬇ .md</button></header><pre data-pv="R"></pre></div>
+      <div class="msg" data-msg="R"></div>
+      <div class="note">While it runs (5–20 min): open two of the sources it's reading. Does the page really say that?</div></div>
+
+    <div class="next"><span class="kick">Lab 1 done</span><a class="btn ac" href="#lab2">Next: Lab 2 →</a></div>
+  </div>
+</div></section>
+
+<!-- ================= LAB 2 ================= -->
+<section class="lab-page" id="lab2" style="--ac:#7a1c2e;--ac-dim:#f8e9ed"><div class="wrap">
+  <aside class="toc"><div class="tt">Lab 2 · steps</div>
+    <a href="#l2-1">Step 1<small>What it's for</small></a><a href="#l2-2">Step 2<small>Your council</small></a><a href="#l2-3">Step 3<small>Seed documents</small></a><a href="#l2-4">Step 4<small>How deep</small></a><a href="#l2-5">Step 5<small>Add to Claude</small></a></aside>
+  <div class="main">
+    <div class="lab-head"><span class="tag">Lab 02 · Research skill · 10 min</span><h2>Get the Deep Research skill</h2><p>Free Claude has no Research button. This skill gives you multi-round research anyway: personas research in turn, critique each other, and research the gaps. Set it up now, run it later.</p></div>
+
+    <div class="step" id="l2-1"><span class="n">1</span><div class="lbl">Step 1 · 1 min</div><h4>What will you use it for?</h4><p class="why">Leave blank to use it for anything. You give the real question each time you run it.</p>
+      <div class="two"><label class="f"><span>Default topic area (optional)</span><input data-bind="K.topic" placeholder="e.g. events, equipment, youth programs"></label><label class="f"><span>Skill name</span><input data-bind="K.name"></label></div></div>
+
+    <div class="step" id="l2-2"><span class="n">2</span><div class="lbl">Step 2 · 3 min</div><h4>Your research council</h4><p class="why">These personas each research the topic, then critique the draft. Pick 3–6 who would disagree.</p>
+      <div data-rows="K.people"></div><div class="add"><input placeholder="Add a persona, e.g. Parent" data-addin><button class="btn" data-add="K.people">Add</button></div></div>
+
+    <div class="step" id="l2-3"><span class="n">3</span><div class="lbl">Step 3 · 1 min</div><h4>Seed documents</h4><p class="why">Optional links it should read first and trust most. One per line.</p>
+      <label class="f"><span>Links</span><textarea data-bind="K.seeds" placeholder="https://www.faa.gov/uas"></textarea></label></div>
+
+    <div class="step" id="l2-4"><span class="n">4</span><div class="lbl">Step 4 · 1 min</div><h4>How deep?</h4><p class="why">More rounds means more critique and more searching, which uses more of your Claude usage.</p>
+      <label class="f"><span>Rounds of critique → research again</span><div class="seg" data-seg="K.rounds"><button data-v="1">1 · quick</button><button data-v="2">2 · balanced</button><button data-v="3">3 · thorough</button><button data-v="4">4 · deep</button></div></label>
+      <label class="f"><span>How strict are the critics?</span><div class="seg" data-seg="K.critic"><button data-v="gentle">Gentle</button><button data-v="balanced">Balanced</button><button data-v="strict">Strict</button></div></label>
+      <label class="f"><span>Default report</span><div class="seg" data-seg="K.out"><button data-v="compare">Compare &amp; pick</button><button data-v="brief">Brief</button><button data-v="guide">Learning guide</button></div></label></div>
+
+    <div class="step" id="l2-5"><span class="n">5</span><div class="lbl">Step 5 · 4 min</div><h4>Download and add to Claude</h4><p class="why">Three clicks in Claude. Works on free.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn p" data-zip>⬇ Download skill (.zip)</button><button class="btn" data-copy="K">Copy SKILL.md</button></div>
+      <div class="msg" data-msg="K"></div>
+      <ol class="how">
+        <li><span><b>Free accounts:</b> Settings › <span class="kb">Capabilities</span> › turn on <span class="kb">Code execution and file creation</span>.</span></li>
+        <li><span>Claude › <span class="kb">Customize</span> › <span class="kb">Skills</span> › <span class="kb">Add skill</span> › <span class="kb">Upload</span> › choose the .zip.</span></li>
+        <li><span>New chat › type <span class="kb">/</span> › pick your skill › paste the starter prompt.</span></li>
+      </ol>
+      <div class="pb"><header><span class="k">Starter prompt</span><button class="btn" data-copy="T">Copy</button></header><pre data-pv="T"></pre></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font:600 13.5px var(--sans);color:var(--ink2)">See the SKILL.md: it's just Markdown</summary>
+        <div class="pb"><header><span class="k">SKILL.md</span><span class="w" data-wc="K"></span></header><pre data-pv="K"></pre></div></details></div>
+
+    <div class="next"><span class="kick">Lab 2 done</span><a class="btn ac" href="#lab3">Next: Lab 3 →</a></div>
+  </div>
+</div></section>
+
+<!-- ================= LAB 3 ================= -->
+<section class="lab-page" id="lab3" style="--ac:#1a6458;--ac-dim:#e3f3ef"><div class="wrap">
+  <aside class="toc"><div class="tt">Lab 3 · steps</div>
+    <a href="#l3-1">Step 1<small>Topic</small></a><a href="#l3-2">Step 2<small>What to include</small></a><a href="#l3-3">Step 3<small>Make it yours</small></a><a href="#l3-4">Step 4<small>Run it in Claude</small></a></aside>
+  <div class="main">
+    <div class="lab-head"><span class="tag">Lab 03 · Learning page · 15 min</span><h2>Build a learning page</h2><p>We know which drone to buy. Now let's learn what a drone is. Claude builds an interactive page next to the chat.</p></div>
+
+    <div class="step" id="l3-1"><span class="n">1</span><div class="lbl">Step 1 · 1 min</div><h4>What do you want to learn?</h4><p class="why">Keep the drone, or switch to anything you're curious about.</p>
+      <label class="f"><span>Topic</span><textarea data-bind="L.topic"></textarea></label>
+      <div class="two"><label class="f"><span>Who is learning</span><input data-bind="L.aud"></label><label class="f"><span>Level</span><div class="seg" data-seg="L.level"><button data-v="beginner">Beginner</button><button data-v="some experience">Some</button><button data-v="advanced">Advanced</button></div></label></div></div>
+
+    <div class="step" id="l3-2"><span class="n">2</span><div class="lbl">Step 2 · 2 min</div><h4>What should it include?</h4><p class="why">Each one becomes a tab. Pick 3–6.</p>
+      <div class="chips" data-chips="L.secs"></div></div>
+
+    <div class="step" id="l3-3"><span class="n">3</span><div class="lbl">Step 3 · 1 min</div><h4>Make it yours</h4><p class="why">Small touches that make it easier to use.</p>
+      <label class="f"><span>Tone</span><div class="seg" data-seg="L.tone"><button data-v="friendly">Friendly</button><button data-v="simple and direct">Simple</button><button data-v="formal">Formal</button></div></label>
+      <label class="f"><span>Look</span><div class="seg" data-seg="L.look"><button data-v="warm and calm">Warm</button><button data-v="clean and bright">Bright</button><button data-v="dark and focused">Dark</button></div></label>
+      <div class="two"><label class="f"><span>Also show labels in (optional)</span><input data-bind="L.lang" placeholder="e.g. Hindi, Gujarati"></label><label class="f"><span>Attach your Lab 1 report?</span><div class="seg" data-seg="L.attach"><button data-v="yes">Yes</button><button data-v="no">No</button></div></label></div></div>
+
+    <div class="step" id="l3-4"><span class="n">4</span><div class="lbl">Step 4 · 10 min</div><h4>Run it in Claude</h4><p class="why">Works on free Claude.</p>
+      <ol class="how">
+        <li><span>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a> and start a new chat.</span></li>
+        <li data-attach-line><span>Attach your Deep Research report from Lab 1 (the .md).</span></li>
+        <li><span>Paste the prompt and send. The page opens beside the chat.</span></li>
+        <li><span>Change it by asking: <span class="kb">make the quiz harder</span> <span class="kb">add a glossary</span></span></li>
+      </ol>
+      <div class="pb"><header><span class="k">Copy &amp; send in Claude</span><span class="w" data-wc="L"></span><button class="btn" data-copy="L">Copy prompt</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a></header><pre data-pv="L"></pre></div>
+      <div class="msg" data-msg="L"></div>
+      <div class="note teal"><b>Polished isn't the same as correct.</b> Look for the “check this” tags, and confirm numbers and rules at the official source before you teach from it.</div></div>
+
+    <div class="next"><span class="kick">All labs done</span><a class="btn" href="#start">Back to start</a></div>
+  </div>
+</div></section>
+
+<footer class="foot">SRMD USA · AI Training · Session 3 · by SRMD Tech Team</footer>
+
+<script type="application/json" id="embed">{"skill": "---\nname: deep-research-council\ndescription: Run multi-round deep research on any topic through several personas, then return one cited, checked report. Use when the user asks for deep or thorough research, a well-sourced report, a comparison or decision, or names personas, perspectives or seed documents to research with. Works for any field (purchases, programs, policy, science, history, learning a topic).\n---\n\n# Deep research council\n\nYou run a small research council. Each **persona** researches the topic from its own angle, then a **critic** pass from every persona finds the gaps, and you research again. After the last round you write one report that a reader can check.\n\n## Inputs\n\nThe user gives:\n\n| Input | Required | Example |\n|---|---|---|\n| **Topic** | yes | Which drone should we buy to film our festivals? |\n| **Personas** | 2\u20136 | Videographer, Safety lead, Treasurer |\n| **Seed documents** | optional | Links, files or pasted text to read first and trust most |\n| **Constraints** | optional | Budget $3,000; United States; volunteers fly it |\n| **Rounds** | optional, default 2 | 1\u20134 |\n| **Output** | optional | Comparison table + ranked pick; learning guide; one-page brief |\n\nIf the topic is missing, ask for it. If personas are missing, propose 4 that would disagree with each other and continue. Ask at most once, in one message.\n\nRead `references/persona-guide.md` for how to write and use personas, and `references/report-template.md` for the default report shape.\n\n## The run (always in this order)\n\n### Step 0: Plan\nWrite a short plan before searching:\n- One line restating the question and what \"done\" looks like.\n- For **each persona**: 3\u20135 questions they would ask, and what would make them say \"no\".\n- The order you will research in, and which seed documents each persona should read.\n\nShow the plan, then continue unless the user wants to change it.\n\n### Step 1: Seeds first\nRead every seed document before searching the web. Note the key facts with where they came from. Seeds are the most trusted sources unless newer, more authoritative sources contradict them; if they do, say so.\n\n### Step 2: Persona research (one pass per persona)\nFor each persona, in turn:\n1. Search for answers to **that persona's** questions. Prefer primary and official sources, then independent tests or reviews, then reputable news. Avoid content farms and sponsored lists as main sources.\n2. Keep notes separate per persona: claim, source link, date, and how sure you are.\n3. Never invent a source. If something cannot be found, write `unknown`.\n\nUse subagents or parallel searches if you have them. Keep the personas' notes apart either way, so they find different things.\n\n### Step 3: Synthesize\nMerge the notes into one draft:\n- Group findings into themes.\n- Mark where personas or sources **agree** and where they **disagree**.\n- Draft the answer in the requested output format.\n\n### Step 4: Critique (every persona reviews the draft)\nEach persona reads the draft and lists:\n- What is **missing** for them.\n- What looks **wrong or weakly sourced**.\n- One question the draft does not answer.\n\n### Step 5: Research again\nRun targeted searches only for the gaps and weak claims from Step 4. Update the draft. Keep a short log: what was added, corrected or removed, and why.\n\n### Repeat\nRepeat Steps 4\u20135 for the number of rounds the user set (default 2). Stop early if a round finds nothing new.\n\n### Step 6: Check\nBefore writing the final report:\n- Re-open the sources behind the key claims and confirm they say what you claim.\n- Remove or mark any claim you cannot support.\n- Check that dates on prices, rules and statistics are current.\n\n### Step 7: Report\nWrite the final report in Markdown using the user's output format, or `references/report-template.md` if none was given. It must include:\n- A 3-line summary.\n- The main findings or options, each with a source link.\n- A section per persona: their top concern and whether the report answers it.\n- Where sources disagree.\n- What you are least sure about, and what to check with a real expert.\n- A round log: round, what changed, why.\n- All sources with links and dates.\n\nEnd by asking which part the user wants to go deeper on.\n\n## Rules\n- **Cite everything.** Every factual claim gets a link. No link means it is marked `unknown` or removed.\n- **Never guess.** \"Unknown\" is a good answer.\n- **Show disagreement.** Do not average conflicting sources into one number; show both.\n- **Personas ask; evidence decides.** A persona changes *what you look for*, not *what is true*.\n- **Protect people.** Do not include personal data about private individuals.\n- **The human decides.** Give the evidence and a recommendation if asked; do not present it as final.\n", "persona": "# Persona guide\n\nA persona is a person who cares about the topic and asks different questions from the others. Personas make the research **wider**. They do not make it more accurate, so evidence still decides.\n\n## Good personas\n- **Disagree with each other.** A treasurer and a videographer want different things from the same drone.\n- **Are specific.** \"Safety lead for a crowd of 3,000\" beats \"a safety person\".\n- **Have a \"no\" condition.** What would make this persona reject an option?\n- **2\u20136 of them.** Fewer misses angles; more repeats them.\n\n## Write each persona like this\n```\n- Name: Safety lead\n  Cares about: injuries, crowds, indoor flights, insurance\n  Asks: Is it safe over people? What happens if it falls? Are we covered?\n  Says no if: it can't fly safely near a crowd, or we can't insure it\n```\nThe user may give just a name. Fill in the rest yourself in Step 0 and show it.\n\n## Ready-made sets\n| Kind of topic | Suggested personas |\n|---|---|\n| A purchase or decision | User \u00b7 Budget owner \u00b7 Safety/risk lead \u00b7 Expert practitioner \u00b7 Skeptic |\n| A program or event | Organiser \u00b7 Participant \u00b7 Parent/family \u00b7 Volunteer \u00b7 Neighbour/community |\n| Learning a topic | Beginner \u00b7 Teacher \u00b7 Practitioner \u00b7 Historian \u00b7 Skeptic |\n| Policy or rules | Regulator \u00b7 Person affected \u00b7 Implementer \u00b7 Critic \u00b7 Economist |\n| Science or research | Researcher \u00b7 Reviewer \u00b7 Practitioner \u00b7 Funder \u00b7 Skeptic |\n\n## Using personas in the run\n- **Step 0:** each persona's questions shape the plan.\n- **Step 2:** research once per persona, with notes kept apart.\n- **Step 4:** each persona critiques the draft: what's missing for them, and what's weak.\n- **Final report:** one short section per persona: their top concern and whether it was answered.\n\n## The critic\nEvery persona also acts as a critic in Step 4. If the user asks for a dedicated strict reviewer (for example \"a senior reviewer\" or \"a skeptical committee member\"), add them as one more persona whose only job is Step 4.\n", "report": "# Report template\n\nUse this shape unless the user asked for something else. Keep every section; write \"unknown\" or \"none\" rather than deleting one.\n\n```markdown\n# \u003cTopic>\nDate: \u003cYYYY-MM-DD> \u00b7 Rounds: \u003cn> \u00b7 Personas: \u003clist> \u00b7 Sources read: \u003cn>\n\n## Summary\n\u003c3 lines: the answer, the main reason, the biggest caveat>\n\n## Findings\n| # | Finding or option | Key facts | Source (with date) |\n|---|---|---|---|\n| 1 |  |  |  |\n\n## Recommendation\n\u003cIf the user asked for one: the pick, why, and when you'd choose differently>\n\n## By persona\n### \u003cPersona 1>\n- Top concern:\n- Answered? yes / partly / no: \u003cone line>\n\n## Where sources disagree\n- \u003cclaim>: \u003csource A says \u2026> vs \u003csource B says \u2026>\n\n## Least sure about\n- \u003cclaim>: check with \u003cwho or which official source>\n\n## Round log\n| Round | What changed | Why |\n|---|---|---|\n| 1 |  |  |\n\n## Sources\n- \u003ctitle>: \u003clink> (\u003cdate>)\n```\n"}</script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMB=JSON.parse($('#embed').textContent);
+const store={get(k,d){try{const v=localStorage.getItem('rlab_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rlab_'+k,JSON.stringify(v))}catch(e){}}};
+const on=(n,x={})=>({n,on:1,...x}),off=(n,x={})=>({n,on:0,...x});
+
+const SECS={compare:['3-line summary','Comparison table, one row per option','Ranked recommendation with reasons','Total cost','Top 3 risks','What you are least sure about'],
+ brief:['3-line summary','5 key findings with sources','What we should do','Open questions','What you are least sure about'],
+ guide:['What it is, in plain words','Week-by-week plan','Best free resources, with links','Common mistakes','What you are least sure about'],
+ pros:['3-line summary','Pros and cons table','When to choose each option','What you are least sure about']};
+const FMT={compare:'Comparison and recommendation',brief:'One-page brief',guide:'Learning guide',pros:'Pros and cons'};
+const EX={
+ drone:{t:'Festival drone',q:'Which drone should our organization buy to film our festivals: processions, outdoor satsangs of 1,000–3,000 people, and indoor halls?',budget:'Up to $3,000 including accessories',place:'United States',extra:'Flown by trained volunteers',aud:'The festival committee',fmt:'compare',
+   people:[on('Videographer',{q:'Will it look good at sunset and indoors?'}),on('Safety lead',{q:'Is it safe near crowds and indoors?'}),on('FAA rules expert',{q:'Which rules apply (Part 107, Remote ID)?'}),on('Treasurer',{q:'What is the total year-1 cost?'}),on('Volunteer pilot',{q:'How hard is it to learn?'}),off('Neighbour',{q:'How loud is it?'})]},
+ sound:{t:'Sound system',q:'Which portable sound system should we buy for outdoor satsangs of 300–1,000 people?',budget:'Up to $2,500',place:'United States',extra:'Set up by volunteers in 20 minutes; battery or generator power',aud:'The seva team',fmt:'compare',
+   people:[on('Sound volunteer',{q:'How fast is it to set up?'}),on('Treasurer',{q:'Total cost with spares?'}),on('Elder at the back',{q:'Will I hear clearly?'}),on('Neighbour',{q:'How far does the sound carry?'}),on('Safety lead',{q:'Cables, weather, power?'})]},
+ camp:{t:'Youth camp',q:'How should we run our first weekend youth camp for 60 children aged 10–17?',budget:'About $150 per child',place:'New Jersey, USA',extra:'Volunteer-led; indoor and outdoor activities',aud:'The youth team',fmt:'brief',
+   people:[on('Parent',{q:'Is it safe and worth it?'}),on('Teen',{q:'Would I want to go?'}),on('Organiser',{q:'How many volunteers per child?'}),on('Treasurer',{q:'Typical costs and fees?'}),on('Insurer',{q:'What cover do we need?'})]},
+ learn:{t:'Learn a skill',q:'Teach me to film and edit good event videos on a phone, from zero.',budget:'Free apps only',place:'',extra:'One hour a week for four weeks',aud:'Me and two other volunteers',fmt:'guide',
+   people:[on('Beginner',{q:'Where do I start?'}),on('Video editor',{q:'Which free app, and why?'}),on('Viewer',{q:'What makes a video worth watching?'}),on('Privacy lead',{q:'How do I film people respectfully?'})]}};
+const HOW={gemini:{t:'Gemini',s:'Free · editable plan',steps:['Open <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> and sign in.','Click <span class="kb">+</span> › <span class="kb">More tools</span> › <span class="kb">Deep research</span>.','Paste the prompt below and send.','Read the plan › <span class="kb">Edit plan</span> if something is missing › <span class="kb">Start research</span>.']},
+ chatgpt:{t:'ChatGPT',s:'Free · limited',steps:['Open <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> and sign in.','Click <span class="kb">+</span> › <span class="kb">Deep research</span>.','Paste the prompt below and send.','Use <span class="kb">Update</span> to change the plan, or let it start.']},
+ claude:{t:'Claude',s:'Paid · or use Lab 2',steps:['Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>.','Click <span class="kb">+</span> › turn on <span class="kb">Research</span> (paid plans).','Paste the prompt below and send.','On free Claude, use the skill from Lab 2 instead.']}};
+const LSECS=[['diagram','Labelled diagram','an interactive diagram where tapping each part explains what it does'],['3d','3D model','a simple 3D model (three.js) people can rotate, with parts highlighted when selected'],
+ ['chart','Comparison chart','a chart comparing the features that matter most'],['cards','Flashcards','10 flashcards for key terms, tap to flip'],['quiz','Quiz','a 6-question quiz with instant feedback and a one-line explanation per answer'],
+ ['check','Checklist','a checklist with tick boxes that remembers progress'],['glossary','Glossary','a searchable glossary of terms'],['path','Learning path','a 4-week learning path with one small task per week'],['timeline','Timeline','a short timeline of how it developed']];
+const fresh=()=>({
+ R:{ex:'drone',...JSON.parse(JSON.stringify(EX.drone)),trust:[on('Official and government sites'),on('Manufacturer or organisation websites'),on('Independent reviews and tests'),on('Reputable news'),off('Academic papers')],
+    avoid:[on('Sponsored “best of” lists'),on('Anonymous forums'),on('Content farms')],fresh:'2y',secs:SECS.compare.map(n=>on(n)),len:'medium',
+    rules:[on('Link every factual claim to its source'),on('Write “unknown” instead of guessing'),on('Flag where sources disagree'),on('Give dates for prices, rules and statistics'),on('Return the final report as Markdown'),off('Ask me clarifying questions before you start')],tool:'gemini'},
+ K:{name:'deep-research-council',topic:'',seeds:'',rounds:'2',critic:'balanced',out:'compare',
+    people:[on('Practitioner',{q:'does this work in practice?'}),on('Budget owner',{q:'cost and value'}),on('Safety lead',{q:'what could go wrong'}),on('Expert reviewer',{q:'is the evidence solid?'}),on('Skeptic',{q:'why this might be wrong'}),off('End user',{q:'is it easy and useful?'})]},
+ L:{topic:'Drones for event filming: the parts, the features that matter, and how to fly safely',aud:'Seva volunteers who have never flown a drone',level:'beginner',tone:'friendly',look:'warm and calm',lang:'',attach:'yes',
+    secs:LSECS.map(([k,n,d])=>({k,n,d,on:['diagram','3d','chart','cards','quiz','check'].includes(k)?1:0}))}});
+const S=store.get('S',null)||fresh();
+const at=p=>p.split('.').reduce((o,k)=>o[k],S);
+const put=(p,v)=>{const ks=p.split('.');let o=S;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=v};
+const list=a=>a.filter(x=>x.on);
+
+function buildR(){const r=S.R,P=list(r.people),T=list(r.trust),A=list(r.avoid),X=list(r.secs),G=list(r.rules);
+  const c=[r.budget&&`- Budget: ${r.budget}`,r.place&&`- Location: ${r.place}`,r.extra&&`- Also: ${r.extra}`].filter(Boolean);
+  const fr={any:'Use the best sources of any age, and say how old each one is.','2y':'Prefer sources from the last 2 years. Give the date of every price, rule and statistic.','6m':'Use sources from the last 6 months where possible. Give the date of every price, rule and statistic.'}[r.fresh];
+  const len={short:'Short: 1–2 pages.',medium:'Medium: about 3–5 pages.',long:'Detailed: as long as it needs to be.'}[r.len];
+  return ['# Research request','','## Question',r.q.trim()||'(your question)',
+   c.length&&`\n## Constraints\n${c.join('\n')}`,r.aud.trim()&&`\n## Who will read it\n${r.aud.trim()}`,
+   P.length&&`\n## Perspectives to cover\nBefore you start, plan what each of these people would ask, and make sure the report answers them:\n${P.map(p=>`- **${p.n}**: ${p.q||'what would they ask?'}`).join('\n')}`,
+   (T.length||A.length)&&`\n## Sources\n${T.length?`Prefer: ${T.map(x=>x.n).join('; ')}.`:''}${A.length?`\nAvoid as main sources: ${A.map(x=>x.n).join('; ')}.`:''}\n${fr}`,
+   `\n## Output\nFormat: ${FMT[r.fmt]}. ${len}${X.length?`\nSections, in this order:\n${X.map((x,i)=>`${i+1}. ${x.n}`).join('\n')}`:''}`,
+   G.length&&`\n## Ground rules\n${G.map(x=>'- '+x.n).join('\n')}`].filter(x=>x!==false&&x!==''&&x!=null).join('\n')}
+function buildK(){const k=S.K,P=list(k.people),seeds=k.seeds.split('\n').map(x=>x.trim()).filter(Boolean);
+  const name=(k.name||'deep-research-council').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'deep-research-council';
+  const critic={gentle:'Critics are constructive: they point out gaps and suggest fixes.',balanced:'Critics are fair but firm: every weak or missing source is flagged.',strict:'Critics are strict: they challenge every claim and reject anything without a solid source.'}[k.critic];
+  let md=EMB.skill.replace(/^name: .*$/m,`name: ${name}`).replace(/optional, default 2 \| 1–4/,`optional, default ${k.rounds} | 1–4`).replace('(default 2)',`(default ${k.rounds})`);
+  md+=`\n## Defaults set for this copy\n`+[k.topic.trim()?`- Topic area: ${k.topic.trim()}`:'- Topic area: any (ask the user)',
+    P.length?`- Personas (use these unless the user gives others):\n${P.map(p=>`  - ${p.n}: ${p.q||''}`).join('\n')}`:'- Personas: none (propose 4)',
+    seeds.length?`- Seed documents (read first):\n${seeds.map(x=>'  - '+x).join('\n')}`:'- Seed documents: none',
+    `- Rounds: ${k.rounds}`,`- ${critic}`,`- Default report: ${FMT[k.out]}`].join('\n')+'\n';
+  return {name,md}}
+function buildT(){const k=S.K,P=list(k.people),seeds=k.seeds.split('\n').map(x=>x.trim()).filter(Boolean);
+  return [`Use the ${buildK().name} skill.`,'',`Topic: ${k.topic.trim()?k.topic.trim()+': ':''}Which portable sound system should we buy for outdoor satsangs of 300–1,000 people?`,
+   P.length?`Personas: ${P.map(p=>p.n).join(', ')}`:'',seeds.length?`Seed documents:\n${seeds.map(x=>'- '+x).join('\n')}`:'',`Rounds: ${k.rounds}`].filter(Boolean).join('\n').replace('skill.\nTopic','skill.\n\nTopic')}
+function buildL(){const l=S.L,X=list(l.secs);
+  return ['Build an interactive learning page (an artifact) about:',l.topic.trim()||'(topic)','',
+   `Who it's for: ${l.aud.trim()||'beginners'} (${l.level}).`,`Tone: ${l.tone}. Look: ${l.look}, works in light and dark mode.`,
+   l.lang.trim()?`Show labels in ${l.lang.trim()} next to the English.`:'',l.attach==='yes'?'Use the attached research report as the main source.':'','',
+   'Put each part on its own tab:',...(X.length?X.map((x,i)=>`${i+1}. ${x.n}: ${x.d}`):['(pick at least one)']),'',
+   'Rules:','- Use facts you are confident about. Mark any number or rule you are not sure of with "check this" and name the official source to check.',
+   '- Keep text short and clear. Make it work on a phone and a laptop.'].filter((x,i,a)=>!(x===''&&a[i-1]==='')).filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n')}
+
+const RAW={};
+function paint(k,t){const el=$(`[data-pv="${k}"]`);if(!el)return;el.innerHTML=t.split('\n').map(l=>/^#{1,3} /.test(l)?`<span class="h">${esc(l)}</span>`:esc(l)).join('\n');const w=$(`[data-wc="${k}"]`);if(w)w.textContent=`${t.trim().split(/\s+/).length} words`}
+function update(){RAW.R=buildR();RAW.K=buildK().md;RAW.T=buildT();RAW.L=buildL();['R','K','T','L'].forEach(k=>paint(k,RAW[k]));
+  $('#r-how').innerHTML=HOW[S.R.tool].steps.map(s=>`<li><span>${s}</span></li>`).join('');
+  $('[data-attach-line]').style.display=S.L.attach==='yes'?'':'none';store.set('S',S)}
+function render(){
+  $$('[data-bind]').forEach(el=>{if(document.activeElement!==el)el.value=at(el.dataset.bind)});
+  $$('[data-chips]').forEach(b=>{const a=at(b.dataset.chips);b.innerHTML=a.map((x,i)=>`<button type="button" class="chip${x.on?' on':''}" data-tog="${b.dataset.chips}" data-i="${i}" aria-pressed="${!!x.on}" ${x.d?`title="${esc(x.d)}"`:''}>${esc(x.n)}</button>`).join('')});
+  $$('[data-rows]').forEach(b=>{const p=b.dataset.rows,a=at(p);b.innerHTML=a.map((x,i)=>`<div class="prow${x.on?' on':''}"><button type="button" class="chip${x.on?' on':''}" data-tog="${p}" data-i="${i}" aria-pressed="${!!x.on}">${esc(x.n)}</button><input data-rowq="${p}" data-i="${i}" value="${esc(x.q||'')}" placeholder="What would they ask?" aria-label="${esc(x.n)} asks"><button type="button" class="x" data-del="${p}" data-i="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')});
+  $$('[data-seg]').forEach(b=>$$('button',b).forEach(x=>{x.type='button';x.classList.toggle('on',x.dataset.v===String(at(b.dataset.seg)))}));
+  $('[data-tools]').innerHTML=Object.entries(HOW).map(([k,v])=>`<button type="button" class="tool${S.R.tool===k?' on':''}" data-tool="${k}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
+  $('#ex').innerHTML=Object.entries(EX).map(([k,v])=>`<button type="button" class="chip${S.R.ex===k?' on':''}" data-ex="${k}">${esc(v.t)}</button>`).join('');
+  update()}
+
+/* tabs + scroll-spy */
+const PAGES=['start','lab1','lab2','lab3'];
+function route(){const h=location.hash.slice(1);let page=PAGES.includes(h)?h:null,anchor=null;
+  if(!page){const el=h&&document.getElementById(h);const sec=el&&el.closest('.lab-page');if(sec){page=sec.id;anchor=el}else page='start'}
+  $$('.lab-page').forEach(s=>s.classList.toggle('on',s.id===page));$$('.nav a.lab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
+  if(anchor)anchor.scrollIntoView({block:'start'});else window.scrollTo({top:0});spy()}
+function spy(){const sec=$('.lab-page.on');if(!sec)return;const links=$$('.toc a',sec);let cur=links[0];
+  for(const a of links){const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.getBoundingClientRect().top<160)cur=a}
+  links.forEach(a=>a.classList.toggle('on',a===cur))}
+addEventListener('hashchange',route);addEventListener('scroll',spy,{passive:true});
+
+/* events */
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.bind){put(t.dataset.bind,t.value);if(t.dataset.bind.startsWith('R.')){S.R.ex='';$$('#ex .chip').forEach(c=>c.classList.remove('on'))}update();return}
+  if(t.dataset.rowq){at(t.dataset.rowq)[+t.dataset.i].q=t.value;update()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.hasAttribute('data-addin')){e.preventDefault();e.target.nextElementSibling.click()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tog){const it=at(b.dataset.tog)[+b.dataset.i];it.on=it.on?0:1;render();return}
+  if(b.dataset.del){at(b.dataset.del).splice(+b.dataset.i,1);render();return}
+  if(b.dataset.add){const inp=b.previousElementSibling,v=inp.value.trim();if(!v)return;at(b.dataset.add).push(b.dataset.add.endsWith('people')?{n:v,q:'',on:1}:{n:v,on:1});inp.value='';render();return}
+  if(b.parentElement&&b.parentElement.dataset.seg){const p=b.parentElement.dataset.seg;put(p,b.dataset.v);if(p==='R.fmt')S.R.secs=SECS[b.dataset.v].map(n=>on(n));render();return}
+  if(b.dataset.tool){S.R.tool=b.dataset.tool;render();return}
+  if(b.dataset.ex){const x=JSON.parse(JSON.stringify(EX[b.dataset.ex]));Object.assign(S.R,{ex:b.dataset.ex,q:x.q,budget:x.budget,place:x.place,extra:x.extra,aud:x.aud,fmt:x.fmt,people:x.people,secs:SECS[x.fmt].map(n=>on(n))});render();return}
+  if(b.dataset.copy){const old=b.textContent;try{await navigator.clipboard.writeText(RAW[b.dataset.copy]);b.textContent='Copied ✓'}catch(err){const pv=$(`[data-pv="${b.dataset.copy}"]`);if(pv){const r=document.createRange();r.selectNodeContents(pv);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent='Selected: press ⌘C / Ctrl+C'}setTimeout(()=>b.textContent=old,1800);return}
+  if(b.dataset.dl){dl('research-prompt.md',new Blob([RAW.R],{type:'text/markdown'}),'R');return}
+  if(b.hasAttribute('data-zip')){const {name,md}=buildK();dl(name+'.zip',zip([[name+'/SKILL.md',md],[name+'/references/persona-guide.md',EMB.persona],[name+'/references/report-template.md',EMB.report]]),'K');return}});
+function dl(name,blob,k){const m=$(`[data-msg="${k}"]`);try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(m)m.textContent='Downloaded '+name}catch(e){if(m)m.textContent='Download blocked. Use Copy instead.'}}
+const T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=0xFFFFFFFF;for(const b of u)c=T[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  for(const [name,text] of files){const nb=enc.encode(name),db=enc.encode(text),c=crc(db);
+    const lh=[0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)];
+    parts.push(new Uint8Array(lh),nb,db);
+    cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=lh.length+nb.length+db.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0);
+  return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)])],{type:'application/zip'})}
+
+render();route();
+})();
+</script>
+</body>
+</html>
