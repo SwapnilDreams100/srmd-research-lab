@@ -1,18 +1,18 @@
 # Report template
 
-Use this shape unless the user asked for something else. Keep every section; write "unknown" or "none" rather than deleting one.
+Use this shape unless the user asked for something else. Keep every section; write "unknown" or "none" rather than deleting one. Use short, plain sentences.
 
 ```markdown
 # <Topic>
-Date: <YYYY-MM-DD> · Rounds: <n> · Personas: <list> · Sources read: <n>
+Date: <YYYY-MM-DD> · Size: <narrow / moderate / broad> · Rounds: <n> · Personas: <list> · Sources read: <n>
 
-## Summary
-<3 lines: the answer, the main reason, the biggest caveat>
+## Top line
+<2 sentences: the answer, and the main reason or caveat>
 
 ## Findings
-| # | Finding or option | Key facts | Source (with date) |
+| # | Finding or option | Key facts (exact quote for key numbers) | Source (with date) |
 |---|---|---|---|
-| 1 |  |  |  |
+| 1 |  |  | [title](link) (date) |
 
 ## Recommendation
 <If the user asked for one: the pick, why, and when you'd choose differently>
@@ -25,8 +25,8 @@ Date: <YYYY-MM-DD> · Rounds: <n> · Personas: <list> · Sources read: <n>
 ## Where sources disagree
 - <claim>: <source A says …> vs <source B says …>
 
-## Least sure about
-- <claim>: check with <who or which official source>
+## Unresolved
+- <conflict or missing data>: check with <who or which official source>
 
 ## Round log
 | Round | What changed | Why |
@@ -34,5 +34,5 @@ Date: <YYYY-MM-DD> · Rounds: <n> · Personas: <list> · Sources read: <n>
 | 1 |  |  |
 
 ## Sources
-- <title>: <link> (<date>)
+- [<title>](<link>) (<date>)
 ```

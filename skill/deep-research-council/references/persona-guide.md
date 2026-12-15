@@ -14,7 +14,9 @@ A persona is a person who cares about the topic and asks different questions fro
   Cares about: injuries, crowds, indoor flights, insurance
   Asks: Is it safe over people? What happens if it falls? Are we covered?
   Says no if: it can't fly safely near a crowd, or we can't insure it
+  Source scope: official rules (faa.gov), insurer pages, incident reports
 ```
+Give each persona a **different source scope**. Two personas searching the same places find the same things.
 The user may give just a name. Fill in the rest yourself in Step 0 and show it.
 
 ## Ready-made sets
@@ -28,7 +30,7 @@ The user may give just a name. Fill in the rest yourself in Step 0 and show it.
 
 ## Using personas in the run
 - **Step 0:** each persona's questions shape the plan.
-- **Step 2:** research once per persona, with notes kept apart.
+- **Step 2:** research once per persona, within its own source scope and a budget of 8–12 searches or page reads. Notes kept apart.
 - **Step 4:** each persona critiques the draft: what's missing for them, and what's weak.
 - **Final report:** one short section per persona: their top concern and whether it was answered.
 
