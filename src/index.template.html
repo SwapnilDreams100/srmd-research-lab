@@ -98,6 +98,9 @@ input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-
 .tool.on{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}
 .note{border-left:3px solid var(--ac);background:var(--ac-dim);border-radius:0 10px 10px 0;padding:11px 14px;font-size:15px;margin:12px 0 0}
 .note.teal{border-color:var(--teal);background:var(--teal-dim)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.part{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.part b{display:block;font:600 15px var(--sans);margin-bottom:2px}.part span{font-size:13.5px;color:var(--ink2)}
 .next{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:16px;margin-top:6px}
 .next .kick{color:var(--ink3)}
 .foot{border-top:1px solid var(--border);color:var(--ink3);font:500 12px var(--mono);letter-spacing:.06em;text-align:center;padding:20px}
@@ -198,35 +201,43 @@ input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-
 <!-- ================= LAB 2 ================= -->
 <section class="lab-page" id="lab2" style="--ac:#7a1c2e;--ac-dim:#f8e9ed"><div class="wrap">
   <aside class="toc"><div class="tt">Lab 2 · steps</div>
-    <a href="#l2-1">Step 1<small>What it's for</small></a><a href="#l2-2">Step 2<small>Your council</small></a><a href="#l2-3">Step 3<small>Seed documents</small></a><a href="#l2-4">Step 4<small>How deep</small></a><a href="#l2-5">Step 5<small>Add to Claude</small></a></aside>
+    <a href="#l2-1">Step 1<small>Get the skill</small></a><a href="#l2-2">Step 2<small>What's inside</small></a><a href="#l2-3">Step 3<small>Your topic</small></a><a href="#l2-4">Step 4<small>Run it in Claude</small></a></aside>
   <div class="main">
-    <div class="lab-head"><span class="tag">Lab 02 · Research skill · 10 min</span><h2>Get the Deep Research skill</h2><p>Free Claude has no Research button. This skill gives you multi-round research anyway: personas research in turn, critique each other, and research the gaps. Set it up now, run it later.</p></div>
+    <div class="lab-head"><span class="tag">Lab 02 · Research skill · 10 min</span><h2>Deep research on any topic, in Claude</h2><p>Free Claude has no Research button. This skill gives you my research workflow anyway: several personas research in turn, critique each other, and research the gaps. Install it once, then point it at any question you like.</p></div>
 
-    <div class="step" id="l2-1"><span class="n">1</span><div class="lbl">Step 1 · 1 min</div><h4>What will you use it for?</h4><p class="why">Leave blank to use it for anything. You give the real question each time you run it.</p>
-      <div class="two"><label class="f"><span>Default topic area (optional)</span><input data-bind="K.topic" placeholder="e.g. events, equipment, youth programs"></label><label class="f"><span>Skill name</span><input data-bind="K.name"></label></div></div>
-
-    <div class="step" id="l2-2"><span class="n">2</span><div class="lbl">Step 2 · 3 min</div><h4>Your research council</h4><p class="why">These personas each research the topic, then critique the draft. Pick 3–6 who would disagree.</p>
-      <div data-rows="K.people"></div><div class="add"><input placeholder="Add a persona, e.g. Parent" data-addin><button class="btn" data-add="K.people">Add</button></div></div>
-
-    <div class="step" id="l2-3"><span class="n">3</span><div class="lbl">Step 3 · 1 min</div><h4>Seed documents</h4><p class="why">Optional links it should read first and trust most. One per line.</p>
-      <label class="f"><span>Links</span><textarea data-bind="K.seeds" placeholder="https://www.faa.gov/uas"></textarea></label></div>
-
-    <div class="step" id="l2-4"><span class="n">4</span><div class="lbl">Step 4 · 1 min</div><h4>How deep?</h4><p class="why">More rounds means more critique and more searching, which uses more of your Claude usage.</p>
-      <label class="f"><span>Rounds of critique → research again</span><div class="seg" data-seg="K.rounds"><button data-v="1">1 · quick</button><button data-v="2">2 · balanced</button><button data-v="3">3 · thorough</button><button data-v="4">4 · deep</button></div></label>
-      <label class="f"><span>How strict are the critics?</span><div class="seg" data-seg="K.critic"><button data-v="gentle">Gentle</button><button data-v="balanced">Balanced</button><button data-v="strict">Strict</button></div></label>
-      <label class="f"><span>Default report</span><div class="seg" data-seg="K.out"><button data-v="compare">Compare &amp; pick</button><button data-v="brief">Brief</button><button data-v="guide">Learning guide</button></div></label></div>
-
-    <div class="step" id="l2-5"><span class="n">5</span><div class="lbl">Step 5 · 4 min</div><h4>Download and add to Claude</h4><p class="why">Three clicks in Claude. Works on free.</p>
+    <div class="step" id="l2-1"><span class="n">1</span><div class="lbl">Step 1 · 3 min</div><h4>Get the skill and add it to Claude</h4><p class="why">It's ready to use. Download it and install it in three clicks.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn p" data-zip>⬇ Download skill (.zip)</button><button class="btn" data-copy="K">Copy SKILL.md</button></div>
       <div class="msg" data-msg="K"></div>
       <ol class="how">
-        <li><span><b>Free accounts:</b> Settings › <span class="kb">Capabilities</span> › turn on <span class="kb">Code execution and file creation</span>.</span></li>
+        <li><span><b>Free accounts first:</b> Settings › <span class="kb">Capabilities</span> › turn on <span class="kb">Code execution and file creation</span>.</span></li>
         <li><span>Claude › <span class="kb">Customize</span> › <span class="kb">Skills</span> › <span class="kb">Add skill</span> › <span class="kb">Upload</span> › choose the .zip.</span></li>
-        <li><span>New chat › type <span class="kb">/</span> › pick your skill › paste the starter prompt.</span></li>
-      </ol>
-      <div class="pb"><header><span class="k">Starter prompt</span><button class="btn" data-copy="T">Copy</button></header><pre data-pv="T"></pre></div>
-      <details style="margin-top:12px"><summary style="cursor:pointer;font:600 13.5px var(--sans);color:var(--ink2)">See the SKILL.md: it's just Markdown</summary>
+        <li><span>In a new chat, type <span class="kb">/</span> and you'll see <b>deep-research-council</b>.</span></li>
+      </ol></div>
+
+    <div class="step" id="l2-2"><span class="n">2</span><div class="lbl">Step 2 · 2 min</div><h4>What's inside the skill</h4><p class="why">When you run it, you give it four things. It does the rest, in this order.</p>
+      <div class="parts">
+        <div class="part"><b>🎯 Topic</b><span>the question you want answered</span></div>
+        <div class="part"><b>👥 Personas</b><span>3–6 people who'd care; each researches, then critiques</span></div>
+        <div class="part"><b>📎 Seed documents</b><span>links it reads first and trusts most (optional)</span></div>
+        <div class="part"><b>🔁 Rounds</b><span>how many times to critique and research again</span></div>
+      </div>
+      <p class="why" style="margin-top:12px">Then: plan → seeds first → one research pass per persona → merge → every persona critiques → research the gaps → check sources → one cited report.</p>
+      <details><summary style="cursor:pointer;font:600 13.5px var(--sans);color:var(--ink2)">See the SKILL.md: it's just Markdown</summary>
         <div class="pb"><header><span class="k">SKILL.md</span><span class="w" data-wc="K"></span></header><pre data-pv="K"></pre></div></details></div>
+
+    <div class="step" id="l2-3"><span class="n">3</span><div class="lbl">Step 3 · 3 min</div><h4>Point it at your topic</h4><p class="why">Start from an example, or write your own. This builds the message you'll send to the skill.</p>
+      <div class="chips" id="kex" style="margin-bottom:12px"></div>
+      <label class="f"><span>Your topic</span><textarea data-bind="K.q"></textarea></label>
+      <label class="f"><span>Personas (they research, then critique each other)</span></label>
+      <div data-rows="K.people"></div><div class="add"><input placeholder="Add a persona, e.g. Parent" data-addin><button class="btn" data-add="K.people">Add</button></div>
+      <label class="f" style="margin-top:12px"><span>Seed documents (optional, one link per line)</span><textarea data-bind="K.seeds" placeholder="https://www.faa.gov/uas"></textarea></label>
+      <div class="two"><label class="f"><span>Rounds</span><div class="seg" data-seg="K.rounds"><button data-v="1">1 · quick</button><button data-v="2">2 · balanced</button><button data-v="3">3 · thorough</button></div></label>
+        <label class="f"><span>Report</span><div class="seg" data-seg="K.out"><button data-v="compare">Compare &amp; pick</button><button data-v="brief">Brief</button><button data-v="guide">Learning guide</button></div></label></div></div>
+
+    <div class="step" id="l2-4"><span class="n">4</span><div class="lbl">Step 4 · 2 min</div><h4>Run it in Claude</h4><p class="why">Paste this into a new Claude chat. It runs on your own time and uses your Claude usage.</p>
+      <div class="pb"><header><span class="k">Copy &amp; send in Claude</span><span class="w" data-wc="T"></span><button class="btn" data-copy="T">Copy</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a></header><pre data-pv="T"></pre></div>
+      <div class="msg" data-msg="T"></div>
+      <div class="note">More rounds means more searching and critique, which uses more of your usage. Start with 2.</div></div>
 
     <div class="next"><span class="kick">Lab 2 done</span><a class="btn ac" href="#lab3">Next: Lab 3 →</a></div>
   </div>
@@ -237,9 +248,10 @@ input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-
   <aside class="toc"><div class="tt">Lab 3 · steps</div>
     <a href="#l3-1">Step 1<small>Topic</small></a><a href="#l3-2">Step 2<small>What to include</small></a><a href="#l3-3">Step 3<small>Make it yours</small></a><a href="#l3-4">Step 4<small>Run it in Claude</small></a></aside>
   <div class="main">
-    <div class="lab-head"><span class="tag">Lab 03 · Learning page · 15 min</span><h2>Build a learning page</h2><p>We know which drone to buy. Now let's learn what a drone is. Claude builds an interactive page next to the chat.</p></div>
+    <div class="lab-head"><span class="tag">Lab 03 · Learning page · 15 min</span><h2>Build a learning page</h2><p>We know which drone to buy. Now let's learn how drones work, or learn anything else you like. Claude builds an interactive page next to the chat.</p></div>
 
-    <div class="step" id="l3-1"><span class="n">1</span><div class="lbl">Step 1 · 1 min</div><h4>What do you want to learn?</h4><p class="why">Keep the drone, or switch to anything you're curious about.</p>
+    <div class="step" id="l3-1"><span class="n">1</span><div class="lbl">Step 1 · 1 min</div><h4>What do you want to learn?</h4><p class="why">Keep the drone, pick another example, or write anything you're curious about.</p>
+      <div class="chips" id="lex" style="margin-bottom:12px"></div>
       <label class="f"><span>Topic</span><textarea data-bind="L.topic"></textarea></label>
       <div class="two"><label class="f"><span>Who is learning</span><input data-bind="L.aud"></label><label class="f"><span>Level</span><div class="seg" data-seg="L.level"><button data-v="beginner">Beginner</button><button data-v="some experience">Some</button><button data-v="advanced">Advanced</button></div></label></div></div>
 
@@ -274,7 +286,7 @@ input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EMB=JSON.parse($('#embed').textContent);
-const store={get(k,d){try{const v=localStorage.getItem('rlab_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rlab_'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('rlab2_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rlab2_'+k,JSON.stringify(v))}catch(e){}}};
 const on=(n,x={})=>({n,on:1,...x}),off=(n,x={})=>({n,on:0,...x});
 
 const SECS={compare:['3-line summary','Comparison table, one row per option','Ranked recommendation with reasons','Total cost','Top 3 risks','What you are least sure about'],
@@ -294,6 +306,20 @@ const EX={
 const HOW={gemini:{t:'Gemini',s:'Free · editable plan',steps:['Open <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> and sign in.','Click <span class="kb">+</span> › <span class="kb">More tools</span> › <span class="kb">Deep research</span>.','Paste the prompt below and send.','Read the plan › <span class="kb">Edit plan</span> if something is missing › <span class="kb">Start research</span>.']},
  chatgpt:{t:'ChatGPT',s:'Free · limited',steps:['Open <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> and sign in.','Click <span class="kb">+</span> › <span class="kb">Deep research</span>.','Paste the prompt below and send.','Use <span class="kb">Update</span> to change the plan, or let it start.']},
  claude:{t:'Claude',s:'Paid · or use Lab 2',steps:['Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>.','Click <span class="kb">+</span> › turn on <span class="kb">Research</span> (paid plans).','Paste the prompt below and send.','On free Claude, use the skill from Lab 2 instead.']}};
+const KEX={
+ drone:{t:'Festival drone',q:'Which drone should our Ashram buy to film festivals, processions and satsangs of 1,000–3,000 people? Budget up to $3,000; flown by volunteers; United States.',
+   seeds:'https://www.faa.gov/uas\nhttps://www.faa.gov/uas/getting_started/remote_id',out:'compare',
+   people:[on('Videographer',{q:'image quality, low light, zoom'}),on('Safety lead',{q:'crowds, indoor flights, insurance'}),on('FAA rules expert',{q:'Part 107, Remote ID'}),on('Treasurer',{q:'total year-1 cost'}),on('Volunteer pilot',{q:'how easy to learn'})]},
+ yoga:{t:'Yoga expansion',q:'Where should SRMD open its next yoga class in our area, and how should we run it? Who else runs classes nearby, what do they charge, what do students want?',
+   seeds:'',out:'brief',people:[on('Prospective student',{q:'time, price, level'}),on('Yoga teacher',{q:'format and space'}),on('Treasurer',{q:'costs and fees'}),on('Local competitor view',{q:'what already exists'}),on('Organiser',{q:'volunteers and venue'})]},
+ camp:{t:'Youth camp',q:'How should we run our first weekend youth camp for 60 children aged 10–17? Budget about $150 per child; volunteer-led.',
+   seeds:'',out:'brief',people:[on('Parent',{q:'safety and value'}),on('Teen',{q:'would I want to go?'}),on('Organiser',{q:'volunteers per child'}),on('Treasurer',{q:'costs and fees'}),on('Insurer',{q:'cover needed'})]},
+ own:{t:'Your own topic',q:'',seeds:'',out:'compare',people:[on('Practitioner',{q:'does this work in practice?'}),on('Budget owner',{q:'cost and value'}),on('Skeptic',{q:'why this might be wrong'}),on('End user',{q:'is it easy and useful?'})]}};
+const LEX={
+ drone:{t:'Drones',topic:'Drones for event filming: the parts, the features that matter, and how to fly safely',aud:'Seva volunteers who have never flown a drone'},
+ sound:{t:'Sound systems',topic:'Event sound systems: speakers, mixers, microphones, and how to set up for an outdoor satsang',aud:'New sound-team volunteers'},
+ video:{t:'Phone video',topic:'Filming and editing good event videos on a phone: shots, light, audio, and free editing apps',aud:'Volunteers who want to film satsangs'},
+ own:{t:'Your own topic',topic:'',aud:'Beginners'}};
 const LSECS=[['diagram','Labelled diagram','an interactive diagram where tapping each part explains what it does'],['3d','3D model','a simple 3D model (three.js) people can rotate, with parts highlighted when selected'],
  ['chart','Comparison chart','a chart comparing the features that matter most'],['cards','Flashcards','10 flashcards for key terms, tap to flip'],['quiz','Quiz','a 6-question quiz with instant feedback and a one-line explanation per answer'],
  ['check','Checklist','a checklist with tick boxes that remembers progress'],['glossary','Glossary','a searchable glossary of terms'],['path','Learning path','a 4-week learning path with one small task per week'],['timeline','Timeline','a short timeline of how it developed']];
@@ -301,9 +327,9 @@ const fresh=()=>({
  R:{ex:'drone',...JSON.parse(JSON.stringify(EX.drone)),trust:[on('Official and government sites'),on('Manufacturer or organisation websites'),on('Independent reviews and tests'),on('Reputable news'),off('Academic papers')],
     avoid:[on('Sponsored “best of” lists'),on('Anonymous forums'),on('Content farms')],fresh:'2y',secs:SECS.compare.map(n=>on(n)),len:'medium',
     rules:[on('Link every factual claim to its source'),on('Write “unknown” instead of guessing'),on('Flag where sources disagree'),on('Give dates for prices, rules and statistics'),on('Return the final report as Markdown'),off('Ask me clarifying questions before you start')],tool:'gemini'},
- K:{name:'deep-research-council',topic:'',seeds:'',rounds:'2',critic:'balanced',out:'compare',
-    people:[on('Practitioner',{q:'does this work in practice?'}),on('Budget owner',{q:'cost and value'}),on('Safety lead',{q:'what could go wrong'}),on('Expert reviewer',{q:'is the evidence solid?'}),on('Skeptic',{q:'why this might be wrong'}),off('End user',{q:'is it easy and useful?'})]},
- L:{topic:'Drones for event filming: the parts, the features that matter, and how to fly safely',aud:'Seva volunteers who have never flown a drone',level:'beginner',tone:'friendly',look:'warm and calm',lang:'',attach:'yes',
+ K:{ex:'drone',q:KEX.drone.q,name:'deep-research-council',topic:'',seeds:KEX.drone.seeds,rounds:'2',critic:'balanced',out:'compare',
+    people:JSON.parse(JSON.stringify(KEX.drone.people))},
+ L:{ex:'drone',topic:'Drones for event filming: the parts, the features that matter, and how to fly safely',aud:'Seva volunteers who have never flown a drone',level:'beginner',tone:'friendly',look:'warm and calm',lang:'',attach:'yes',
     secs:LSECS.map(([k,n,d])=>({k,n,d,on:['diagram','3d','chart','cards','quiz','check'].includes(k)?1:0}))}});
 const S=store.get('S',null)||fresh();
 const at=p=>p.split('.').reduce((o,k)=>o[k],S);
@@ -320,18 +346,12 @@ function buildR(){const r=S.R,P=list(r.people),T=list(r.trust),A=list(r.avoid),X
    (T.length||A.length)&&`\n## Sources\n${T.length?`Prefer: ${T.map(x=>x.n).join('; ')}.`:''}${A.length?`\nAvoid as main sources: ${A.map(x=>x.n).join('; ')}.`:''}\n${fr}`,
    `\n## Output\nFormat: ${FMT[r.fmt]}. ${len}${X.length?`\nSections, in this order:\n${X.map((x,i)=>`${i+1}. ${x.n}`).join('\n')}`:''}`,
    G.length&&`\n## Ground rules\n${G.map(x=>'- '+x.n).join('\n')}`].filter(x=>x!==false&&x!==''&&x!=null).join('\n')}
-function buildK(){const k=S.K,P=list(k.people),seeds=k.seeds.split('\n').map(x=>x.trim()).filter(Boolean);
-  const name=(k.name||'deep-research-council').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'deep-research-council';
-  const critic={gentle:'Critics are constructive: they point out gaps and suggest fixes.',balanced:'Critics are fair but firm: every weak or missing source is flagged.',strict:'Critics are strict: they challenge every claim and reject anything without a solid source.'}[k.critic];
-  let md=EMB.skill.replace(/^name: .*$/m,`name: ${name}`).replace(/optional, default 2 \| 1–4/,`optional, default ${k.rounds} | 1–4`).replace('(default 2)',`(default ${k.rounds})`);
-  md+=`\n## Defaults set for this copy\n`+[k.topic.trim()?`- Topic area: ${k.topic.trim()}`:'- Topic area: any (ask the user)',
-    P.length?`- Personas (use these unless the user gives others):\n${P.map(p=>`  - ${p.n}: ${p.q||''}`).join('\n')}`:'- Personas: none (propose 4)',
-    seeds.length?`- Seed documents (read first):\n${seeds.map(x=>'  - '+x).join('\n')}`:'- Seed documents: none',
-    `- Rounds: ${k.rounds}`,`- ${critic}`,`- Default report: ${FMT[k.out]}`].join('\n')+'\n';
-  return {name,md}}
+function buildK(){return {name:'deep-research-council',md:EMB.skill}}
 function buildT(){const k=S.K,P=list(k.people),seeds=k.seeds.split('\n').map(x=>x.trim()).filter(Boolean);
-  return [`Use the ${buildK().name} skill.`,'',`Topic: ${k.topic.trim()?k.topic.trim()+': ':''}Which portable sound system should we buy for outdoor satsangs of 300–1,000 people?`,
-   P.length?`Personas: ${P.map(p=>p.n).join(', ')}`:'',seeds.length?`Seed documents:\n${seeds.map(x=>'- '+x).join('\n')}`:'',`Rounds: ${k.rounds}`].filter(Boolean).join('\n').replace('skill.\nTopic','skill.\n\nTopic')}
+  return ['Use the deep-research-council skill.','',`Topic: ${k.q.trim()||'(your topic)'}`,'',
+   P.length?`Personas:\n${P.map(p=>`- ${p.n}${p.q?': '+p.q:''}`).join('\n')}`:'Personas: propose 4 who would disagree',
+   seeds.length?`\nSeed documents:\n${seeds.map(x=>'- '+x).join('\n')}`:'',
+   `\nRounds: ${k.rounds}`,`Output: ${FMT[k.out]}, with a source link for every claim.`].filter(x=>x!=='').join('\n')}
 function buildL(){const l=S.L,X=list(l.secs);
   return ['Build an interactive learning page (an artifact) about:',l.topic.trim()||'(topic)','',
    `Who it's for: ${l.aud.trim()||'beginners'} (${l.level}).`,`Tone: ${l.tone}. Look: ${l.look}, works in light and dark mode.`,
@@ -351,6 +371,8 @@ function render(){
   $$('[data-rows]').forEach(b=>{const p=b.dataset.rows,a=at(p);b.innerHTML=a.map((x,i)=>`<div class="prow${x.on?' on':''}"><button type="button" class="chip${x.on?' on':''}" data-tog="${p}" data-i="${i}" aria-pressed="${!!x.on}">${esc(x.n)}</button><input data-rowq="${p}" data-i="${i}" value="${esc(x.q||'')}" placeholder="What would they ask?" aria-label="${esc(x.n)} asks"><button type="button" class="x" data-del="${p}" data-i="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')});
   $$('[data-seg]').forEach(b=>$$('button',b).forEach(x=>{x.type='button';x.classList.toggle('on',x.dataset.v===String(at(b.dataset.seg)))}));
   $('[data-tools]').innerHTML=Object.entries(HOW).map(([k,v])=>`<button type="button" class="tool${S.R.tool===k?' on':''}" data-tool="${k}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
+  $('#kex').innerHTML=Object.entries(KEX).map(([k,v])=>`<button type="button" class="chip${S.K.ex===k?' on':''}" data-kex="${k}">${esc(v.t)}</button>`).join('');
+  $('#lex').innerHTML=Object.entries(LEX).map(([k,v])=>`<button type="button" class="chip${S.L.ex===k?' on':''}" data-lex="${k}">${esc(v.t)}</button>`).join('');
   $('#ex').innerHTML=Object.entries(EX).map(([k,v])=>`<button type="button" class="chip${S.R.ex===k?' on':''}" data-ex="${k}">${esc(v.t)}</button>`).join('');
   update()}
 
@@ -367,7 +389,7 @@ addEventListener('hashchange',route);addEventListener('scroll',spy,{passive:true
 
 /* events */
 document.addEventListener('input',e=>{const t=e.target;
-  if(t.dataset.bind){put(t.dataset.bind,t.value);if(t.dataset.bind.startsWith('R.')){S.R.ex='';$$('#ex .chip').forEach(c=>c.classList.remove('on'))}update();return}
+  if(t.dataset.bind){put(t.dataset.bind,t.value);if(t.dataset.bind.startsWith('R.')){S.R.ex='';$$('#ex .chip').forEach(c=>c.classList.remove('on'))}if(t.dataset.bind==='K.q'){S.K.ex='';$$('#kex .chip').forEach(c=>c.classList.remove('on'))}if(t.dataset.bind==='L.topic'){S.L.ex='';$$('#lex .chip').forEach(c=>c.classList.remove('on'))}update();return}
   if(t.dataset.rowq){at(t.dataset.rowq)[+t.dataset.i].q=t.value;update()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.hasAttribute('data-addin')){e.preventDefault();e.target.nextElementSibling.click()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
@@ -376,6 +398,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(b.dataset.add){const inp=b.previousElementSibling,v=inp.value.trim();if(!v)return;at(b.dataset.add).push(b.dataset.add.endsWith('people')?{n:v,q:'',on:1}:{n:v,on:1});inp.value='';render();return}
   if(b.parentElement&&b.parentElement.dataset.seg){const p=b.parentElement.dataset.seg;put(p,b.dataset.v);if(p==='R.fmt')S.R.secs=SECS[b.dataset.v].map(n=>on(n));render();return}
   if(b.dataset.tool){S.R.tool=b.dataset.tool;render();return}
+  if(b.dataset.kex){const x=JSON.parse(JSON.stringify(KEX[b.dataset.kex]));Object.assign(S.K,{ex:b.dataset.kex,q:x.q,seeds:x.seeds,out:x.out,people:x.people});render();return}
+  if(b.dataset.lex){const x=LEX[b.dataset.lex];Object.assign(S.L,{ex:b.dataset.lex,topic:x.topic,aud:x.aud});render();return}
   if(b.dataset.ex){const x=JSON.parse(JSON.stringify(EX[b.dataset.ex]));Object.assign(S.R,{ex:b.dataset.ex,q:x.q,budget:x.budget,place:x.place,extra:x.extra,aud:x.aud,fmt:x.fmt,people:x.people,secs:SECS[x.fmt].map(n=>on(n))});render();return}
   if(b.dataset.copy){const old=b.textContent;try{await navigator.clipboard.writeText(RAW[b.dataset.copy]);b.textContent='Copied ✓'}catch(err){const pv=$(`[data-pv="${b.dataset.copy}"]`);if(pv){const r=document.createRange();r.selectNodeContents(pv);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent='Selected: press ⌘C / Ctrl+C'}setTimeout(()=>b.textContent=old,1800);return}
   if(b.dataset.dl){dl('research-prompt.md',new Blob([RAW.R],{type:'text/markdown'}),'R');return}

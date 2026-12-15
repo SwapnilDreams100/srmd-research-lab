@@ -1,3 +1,8 @@
 .DS_Store
 node_modules/
 .wrangler/
+
+# local scratch (safe to delete)
+_edit_js.py
+_t3.js
+src/index.template.v1.html
