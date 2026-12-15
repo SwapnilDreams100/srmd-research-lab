@@ -1,9 +1,9 @@
 ---
 name: deep-research-council
-description: Run multi-round deep research on any topic through several personas, then return one cited, checked report. Use when the user asks for deep or thorough research, a well-sourced report, a comparison or decision, or names personas, perspectives or seed documents to research with. Works for any field (purchases, programs, policy, science, history, learning a topic). Do not use for simple factual lookups.
+description: Run multi-round deep research on any topic through several personas, then return one cited, checked report. Always starts by proposing a research plan and waiting for the user to approve it before searching. Use when the user asks for deep or thorough research, a well-sourced report, a comparison or decision, or names personas, perspectives or seed documents to research with. Works for any field (purchases, programs, policy, science, history, learning a topic). Do not use for simple factual lookups.
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   credits: "Search-budget, source-scope and evidence rules adapted from Google Gemini's deep-research skill (Apache-2.0)."
 ---
 
@@ -24,24 +24,37 @@ The user gives:
 | **Rounds** | optional, default 2 | 1–4 |
 | **Output** | optional | Comparison table + ranked pick; learning guide; one-page brief |
 
-If the topic is missing, ask for it. If personas are missing, propose 4 that would disagree with each other and continue. Ask at most once, in one message.
+Anything the user leaves out, you propose in the plan (Step 0). Do not guess silently and do not start researching on guesses.
 
 Read `references/persona-guide.md` for how to write and use personas, and `references/report-template.md` for the default report shape.
 
 ## The run (always in this order)
 
-### Step 0: Size it, then plan
-First decide how big the job is:
-- **Narrow question** (one fact, one number, one definition): answer directly with sources. Skip the council.
-- **Moderate question**: use 2–3 personas and 1 round.
-- **Broad question or real decision**: use the full council (3–6 personas, the rounds the user asked for).
+### Step 0: Plan, then STOP and wait for approval
 
-Then write a short plan:
-- One line restating the question and what "done" looks like.
-- For **each persona**: 3–5 questions they would ask, what would make them say "no", and their **source scope** (for example: official rules, manufacturer specs, independent tests, news, user forums). Give personas different scopes so they find different evidence.
-- The **budget**: at most 8–12 searches or page reads per persona per round.
+**This step is mandatory, every time.** Your first reply is a plan, never research. Do not search the web, open pages, or write any findings in this first reply. Searching to scope the topic counts as research: don't do it yet.
 
-Show the plan, then continue unless the user wants to change it.
+**First, size the job:**
+- **Narrow** (one fact, one number, one definition): say so, and offer to answer directly instead of running the council.
+- **Moderate:** 2–3 personas, 1 round.
+- **Broad, or a real decision:** 3–6 personas, the rounds asked for (default 2).
+
+**Then reply with this plan, and nothing else:**
+
+1. **What I'll research:** the question restated in one line, plus what "done" looks like.
+2. **Questions for you** (up to 3, only if the answer would change the research). Ask about the things that matter most: who the report is for, the decision it supports, scope (place, time period, budget), or what to leave out. Offer a sensible default for each, e.g. *"Who is this for? (default: a general reader)"*.
+3. **Personas I propose** (a short table): for each, the name, the 2–3 questions they'll ask, their source scope, and what would make them say "no". If the user gave personas, use theirs and fill in the rest.
+4. **Seed documents** I'll read first (the user's, or "none").
+5. **Rounds and budget:** e.g. *"2 rounds, up to 10 searches per persona per round."*
+6. **Output:** the report sections I'll produce.
+
+End the reply with exactly this line, then **stop and end your turn**:
+
+> **Reply "go" to start, or tell me what to change.** (Answering the questions is optional: I'll use the defaults.)
+
+**Only start Step 1 after the user replies.** If they reply "go" (or "yes", "start", "looks good"), use the plan as written. If they change something, update the plan and start. Don't send a second plan unless they ask for one.
+
+**The only exception:** skip the stop and go straight to Step 1 if the user's message says to (for example "no plan needed", "skip the plan", or "just run it"). Then put the plan at the top of the final report instead.
 
 ### Step 1: Seeds first
 Read every seed document before searching the web. Note the key facts with where they came from. Seeds are the most trusted sources unless newer, more authoritative sources contradict them; if they do, say so.
@@ -95,6 +108,7 @@ Write the final report in Markdown using the user's output format, or `reference
 End by asking which part the user wants to go deeper on.
 
 ## Rules
+- **Plan first, always.** The first reply is the plan and nothing else. Wait for "go".
 - **Cite everything.** Every factual claim gets a link. No link means it is marked `unknown` or removed.
 - **Pages, not snippets.** Never cite a search result you did not open.
 - **Never guess.** "Unknown" is a good answer.
